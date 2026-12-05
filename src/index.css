@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+/* Design tokens: the same palette as the clickable prototype, light + dark. */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--sf);
+  --color-ink: var(--ink);
+  --color-mut: var(--mut);
+  --color-line: var(--ln);
+  --color-edge: var(--bd);
+  --color-ac: var(--ac);
+  --color-onac: var(--onac);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+}
+
+:root {
+  --bg: #f5f6f8;
+  --sf: #ffffff;
+  --ink: #14181f;
+  --mut: #5b6472;
+  --ln: #dadfe6;
+  --bd: #8b95a3;
+  --ac: #0f766e;
+  --onac: #ffffff;
+  --warn: #b45309;
+  --bad: #b91c1c;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1318;
+    --sf: #181d24;
+    --ink: #eef1f5;
+    --mut: #a3acb9;
+    --ln: #2c343f;
+    --bd: #5b6676;
+    --ac: #2dd4bf;
+    --onac: #04201d;
+    --warn: #fbbf24;
+    --bad: #f87171;
+    color-scheme: dark;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ac);
+  outline-offset: 2px;
+}
+
+@layer components {
+  .btn {
+    @apply mt-3 flex min-h-12 w-full cursor-pointer items-center justify-center rounded-xl border border-transparent bg-ac px-4 font-semibold text-onac no-underline;
+  }
+  .btn-ghost {
+    @apply border-edge bg-transparent text-ac;
+  }
+  .btn-sm {
+    @apply mt-0 min-h-11 w-auto text-sm;
+  }
+  .input {
+    @apply block min-h-11 w-full rounded-[10px] border border-edge bg-surface px-3 text-ink;
+  }
+}
